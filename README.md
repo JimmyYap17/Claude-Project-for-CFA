@@ -28,6 +28,10 @@ An installable flashcard app for CFA Level I study. Add it to your iPad Home Scr
 - **Works offline:** you can study and add cards without a connection. Changes sync the next time you're online.
 - **Edit or delete:** tap any card in the list, or tap **Edit card** while studying.
 
+## Also in this repo
+
+[**Voice Wallet**](wallet/README.md): a separate spending tracker at `/wallet/`. Say what you spent and confirm with one tap. It uses its own Firebase project and data.
+
 ## One-time setup (about 10 minutes)
 
 You can do all of this in Safari on your iPad.

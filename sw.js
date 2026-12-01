@@ -1,13 +1,13 @@
 // Offline support: keeps the app shell and Firebase SDK cached so the app opens without a connection.
 // Card data itself is cached by Firestore's offline cache, not here.
-const CACHE = "cfa-cards-v12";
+const CACHE = "cfa-cards-v13";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "firebase-config.js", "cards.json", "refreshers.md", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("cfa-cards-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const req = e.request;
